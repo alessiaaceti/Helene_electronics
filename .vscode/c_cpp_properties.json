@@ -1,0 +1,28 @@
+{
+  "configurations": [
+    {
+      "name": "Helene-Universal",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${env:HOME}/ros2_ws/install/**",
+        "/opt/ros/humble/include/**",
+        "${workspaceFolder}/.pio/libdeps/**"
+      ],
+      "browse": {
+        "limitSymbolsToIncludedHeaders": false,
+        "databaseFilename": "${workspaceFolder}/.vscode/browse.vc.db"
+      },
+      // 
+      "compilerPath": "/usr/bin/xtensa-esp32-elf-gcc", 
+      "intelliSenseMode": "linux-gcc-arm",
+      "cStandard": "gnu11",
+      "cppStandard": "c++17",
+      "defines": [
+        "ESP32",
+        "ARDUINO=10805",
+        "ROS_DISTRO_HUMBLE"
+      ]
+    }
+  ],
+  "version": 4
+}

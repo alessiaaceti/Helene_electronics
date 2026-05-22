@@ -45,6 +45,10 @@ TaskHandle_t canwriteframe_TaskHnd;
 float g_adc_rawvalue = 0.0;
 boolean g_adc_newdata = false;
 boolean g_tx_frame_meas2master_send = false;
+// new variables for the force sensor
+float g_v_north, g_v_south, g_v_east, g_v_west;
+float g_force_x, g_force_y, g_force_z;
+int   g_current_mux = 0; // for debugging: which mux channel is currently read
 
 typedef union { // This structure is used to easily convert 4 int values and 1 long value into 8 uint8_t values for CAN communication
   struct
