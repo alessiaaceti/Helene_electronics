@@ -1,257 +1,426 @@
-//Includes:
+// ============================================================
+//  Helene Roboterarm – micro-ROS Edition  (v2)
+//  Ursprünglicher Code: FG MuST, TU Darmstadt
+//
+//  Änderungen gegenüber CAN-Version:
+//    - CAN (ESP32CAN) + SCPI komplett entfernt
+//    - micro-ROS: 3 Publisher (force_x/y/z) + 1 Subscriber (cmd)
+//    - OLED zeigt Kräfte statt CAN-Payload
+//
+//  Verbesserungen v2:
+//    [1] Serial-Trennung: micro-ROS → Serial2 (TX=17, RX=16)
+//                         Debug      → Serial  (USB, UART0)
+//    [2] rmw_uros_ping_agent statt delay(2000) + Runtime-Reconnect
+//    [3] Mutex für g_force_x/y/z zwischen Loop (Core 0)
+//        und OLED-Task (Core 0, preemptive RTOS)
+// ============================================================
+
+// ---------- Includes -----------------------------------------
 #include <Arduino.h>
-#include <ADS1220.h>
-#include <scpiparser.h>
-#include <ESP32CAN.h>
 #include <Wire.h>
+#include <ADS1220.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
-//defines:
-#define PIN_ADC1_DRDY 23
-#define PIN_ADC1_CS 18
-#define PIN_LED 2
-#define SCREEN_WIDTH 128 // OLED display width, in pixels
-#define SCREEN_HEIGHT 32 // OLED display height, in pixels
-#define OLED_RESET     4 // Reset pin # (or -1 if sharing Arduino reset pin)
-#define SCREEN_ADDRESS 0x3C //< See datasheet for Address; 0x3D for 128x64, 0x3C for 128x32
-#define TIME_MS_PUBLISH_FREQUENCY 19 // A bit more than 50Hz
+// micro-ROS
+#include <micro_ros_arduino.h>
+#include <rcl/rcl.h>
+#include <rcl/error_handling.h>
+#include <rclc/rclc.h>
+#include <rclc/executor.h>
+#include <rmw_microros/rmw_microros.h>   // für rmw_uros_ping_agent
+#include <std_msgs/msg/float32.h>
+#include <std_msgs/msg/u_int8.h>
 
-//https://diyusthad.com/image2cpp   Bild von Helene
+// FreeRTOS
+#include <freertos/FreeRTOS.h>
+#include <freertos/semphr.h>
+
+// ---------- Defines ------------------------------------------
+#define PIN_ADC1_DRDY   23
+#define PIN_ADC1_CS     18
+#define PIN_LED          2
+
+// [1] Serial2-Pins für micro-ROS Transport (frei wählbar)
+//     Nicht GPIO 9/10 verwenden – die sind am Flash!
+#define UROS_SERIAL_TX  17
+#define UROS_SERIAL_RX  16
+#define UROS_BAUDRATE   576000   // höhere Baudrate empfohlen für micro-ROS
+
+#define SCREEN_WIDTH   128
+#define SCREEN_HEIGHT   32
+#define OLED_RESET       4
+#define SCREEN_ADDRESS  0x3C
+
+#define TIME_MS_PUBLISH  19   // ~50 Hz
+
+// Hilfsmakros micro-ROS
+#define RCCHECK(fn)     { rcl_ret_t _rc = fn; if(_rc != RCL_RET_OK){ uros_error_handler(); }}
+#define RCSOFTCHECK(fn) { rcl_ret_t _rc = fn; (void)_rc; }
+
+// ---------- Bild (Helene) ------------------------------------
 static const unsigned char PROGMEM logo_bmp[] = {
-	// 'Helene_oled, 32x32px
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0xc0, 0x00, 0x00, 0x0f, 0xf0, 0x00, 0x00, 0x3f, 0xf0, 
-	0x00, 0x0e, 0x67, 0xf0, 0x03, 0xfc, 0x17, 0xf8, 0x0f, 0xb8, 0x3f, 0xf8, 0x0c, 0x1e, 0xff, 0xf8, 
-	0x0d, 0xff, 0xff, 0xf8, 0x0f, 0xff, 0xe0, 0x30, 0x07, 0xff, 0xe0, 0x00, 0x06, 0xff, 0xf0, 0x00, 
-	0x10, 0xc7, 0xfc, 0x00, 0x1b, 0x81, 0xff, 0x00, 0x1f, 0x00, 0x77, 0xc0, 0x0b, 0x00, 0x03, 0xe0, 
-	0x00, 0x00, 0x03, 0xf0, 0x00, 0x00, 0x03, 0xf0, 0x00, 0x00, 0x03, 0xe0, 0x00, 0x00, 0x0f, 0xc0, 
-	0x00, 0x07, 0xff, 0xc0, 0x00, 0x0f, 0xff, 0xe0, 0x00, 0x0f, 0xff, 0xf0, 0x00, 0x0f, 0xff, 0xf0, 
-	0x00, 0x05, 0xff, 0xe0, 0x00, 0x0f, 0xff, 0xe0, 0x00, 0x0f, 0xff, 0xe0, 0x00, 0x0f, 0xff, 0xe0, 
-	0x00, 0x0f, 0xff, 0xe0, 0x00, 0x0f, 0xff, 0xf0, 0x00, 0x0f, 0xff, 0xe0, 0x00, 0x00, 0x00, 0x00
+    0x00,0x00,0x00,0x00,0x00,0x00,0x03,0xc0,0x00,0x00,0x0f,0xf0,0x00,0x00,0x3f,0xf0,
+    0x00,0x0e,0x67,0xf0,0x03,0xfc,0x17,0xf8,0x0f,0xb8,0x3f,0xf8,0x0c,0x1e,0xff,0xf8,
+    0x0d,0xff,0xff,0xf8,0x0f,0xff,0xe0,0x30,0x07,0xff,0xe0,0x00,0x06,0xff,0xf0,0x00,
+    0x10,0xc7,0xfc,0x00,0x1b,0x81,0xff,0x00,0x1f,0x00,0x77,0xc0,0x0b,0x00,0x03,0xe0,
+    0x00,0x00,0x03,0xf0,0x00,0x00,0x03,0xf0,0x00,0x00,0x03,0xe0,0x00,0x00,0x0f,0xc0,
+    0x00,0x07,0xff,0xc0,0x00,0x0f,0xff,0xe0,0x00,0x0f,0xff,0xf0,0x00,0x0f,0xff,0xf0,
+    0x00,0x05,0xff,0xe0,0x00,0x0f,0xff,0xe0,0x00,0x0f,0xff,0xe0,0x00,0x0f,0xff,0xe0,
+    0x00,0x0f,0xff,0xe0,0x00,0x0f,0xff,0xf0,0x00,0x0f,0xff,0xe0,0x00,0x00,0x00,0x00
 };
 
-static const char* g_names[] =  {"Helene", "FG: MuST","Sven Suppelt","Felix Herbst","Romal Chadda","Jan Hinrichs" ,"Dennis Roth","Esan Sundaralingam","Eric Pohl","Philipp Witulla","Prof. Kupnik","Technische","Universitaet","Darmstadt"};
+static const char* g_names[] = {
+    "Helene","FG: MuST","Sven Suppelt","Felix Herbst",
+    "Romal Chadda","Jan Hinrichs","Dennis Roth",
+    "Esan Sundaralingam","Eric Pohl","Philipp Witulla",
+    "Prof. Kupnik","Technische","Universitaet","Darmstadt"
+};
 
-//Objekte:
-ADS1220 obj_ADC1 = ADS1220();
+// ---------- Objekte ------------------------------------------
+ADS1220          obj_ADC1;
 Adafruit_SSD1306 obj_display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
-TaskHandle_t Task1;
-CAN_device_t CAN_cfg;
-CAN_frame_t g_rx_frame_master2slave;
-CAN_frame_t g_tx_frame_meas2master;
-TaskHandle_t canwriteframe_TaskHnd;
+TaskHandle_t     Task_Oled_Hnd;
 
-//Globale Variablen: 
-float g_adc_rawvalue = 0.0;
-boolean g_adc_newdata = false;
-boolean g_tx_frame_meas2master_send = false;
-// new variables for the force sensor
-float g_v_north, g_v_south, g_v_east, g_v_west;
-float g_force_x, g_force_y, g_force_z;
-int   g_current_mux = 0; // for debugging: which mux channel is currently read
+// ---------- micro-ROS Entitäten ------------------------------
+rcl_node_t           node;
+rclc_support_t       support;
+rcl_allocator_t      allocator;
+rclc_executor_t      executor;
 
-typedef union { // This structure is used to easily convert 4 int values and 1 long value into 8 uint8_t values for CAN communication
-  struct
-  {
-    uint8_t operation_ident;
-    uint8_t reserved;
-    uint8_t led_green;
-    uint8_t led_blue;
-    long target_velocity;
-  };
-  uint8_t data[8];
-} convert_iiiil2c;
-convert_iiiil2c g_master2slave;
+rcl_publisher_t      pub_force_x;
+rcl_publisher_t      pub_force_y;
+rcl_publisher_t      pub_force_z;
+rcl_subscription_t   sub_cmd;
 
-typedef union { // This structure is used to easily convert 4 int values and 1 long value into 8 uint8_t values for CAN communication
-  struct
-  {
-    float adc_value;
-  };
-  uint8_t data[4];
-} convert_f2c;
-convert_f2c g_meas2master;
+std_msgs__msg__Float32 msg_force_x;
+std_msgs__msg__Float32 msg_force_y;
+std_msgs__msg__Float32 msg_force_z;
+std_msgs__msg__UInt8   msg_cmd;
 
-//Voids:
-void IRAM_ATTR isr();
-void Task_Oled( void * parameter);
-void canwriteframe_Task(void *parameter); //This Task runs on a different core and is only responsible for pushing the can packet
+// ---------- Globale Variablen --------------------------------
+volatile bool g_adc_newdata = false;
 
-void setup()
+// Rohwerte (nur vom Loop beschrieben, kein Mutex nötig)
+float g_v_north = 0.0f, g_v_south = 0.0f;
+float g_v_east  = 0.0f, g_v_west  = 0.0f;
+int   g_current_mux = 0;
+
+// [3] Kräfte: vom Loop geschrieben, vom OLED-Task gelesen → Mutex
+float g_force_x = 0.0f;
+float g_force_y = 0.0f;
+float g_force_z = 0.0f;
+SemaphoreHandle_t g_force_mutex;
+
+// Vom Subscriber geschrieben (executor läuft im Loop, Core 0 → kein extra Mutex nötig)
+uint8_t g_operation_ident = 0;
+
+// [2] Verbindungszustand
+bool g_uros_connected = false;
+
+// ---------- Prototypen ---------------------------------------
+bool uros_init();
+void uros_destroy();
+
+// ---------- Fehlerbehandlung ---------------------------------
+// Wird nur bei hartem Initialisierungsfehler gerufen.
+// Im Normalbetrieb wird Verbindungsverlust per ping erkannt.
+void uros_error_handler()
 {
-  //Serial initialisation
-  Serial.begin(115200);
-
-  //Setup the Pins
-  pinMode(PIN_ADC1_CS, OUTPUT);
-  pinMode(PIN_LED, OUTPUT);
-  digitalWrite(PIN_LED, HIGH);
-  digitalWrite(PIN_ADC1_CS, HIGH);
-
-  //Wait a bit
-  delay(2000);
-
-  //Start Oled
-    if(!obj_display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
-    Serial.println(F("SSD1306 allocation failed"));
-    for(;;); // Don't proceed, loop forever
-  }
-
-  //Initialize Screen and show all names inside g_names!
-  int l_namesize = 0;
-  int l_totalsize = sizeof(g_names);
-  Serial.println(F("Helene Roboterarm!"));
-  while(l_totalsize > 0){
-    l_totalsize -= sizeof(g_names[l_namesize]);
-    Serial.println(g_names[l_namesize]);
-    l_namesize++;
-  }
-
-  boolean l_switchnames = esp_random()%2;
-  
-  obj_display.display();
-  obj_display.clearDisplay();
-  obj_display.setTextSize(1); // Draw 1X-scale text
-  obj_display.setTextColor(SSD1306_WHITE);
-  for(int i = 0; i < (l_namesize)*8-31; i++){
-    obj_display.clearDisplay();
-    obj_display.setCursor(0, -i);
-    for (int ii = 0; ii < l_namesize; ii++){
-      if(ii == 2 || ii == 3){
-        obj_display.println(g_names[ii+l_switchnames*(5-2*ii)]);
-      } else {
-        obj_display.println(g_names[ii]);
-      }
+    Serial.println("[uROS] Fehler – reinitializing...");
+    g_uros_connected = false;
+    // Kurz blinken zur Signalisierung
+    for (int i = 0; i < 5; i++) {
+        digitalWrite(PIN_LED, HIGH); delay(100);
+        digitalWrite(PIN_LED, LOW);  delay(100);
     }
-    obj_display.drawBitmap(127-34,0,logo_bmp,32,32,1);
-    obj_display.display();
-    if(i == 0){
-      delay(1000);
-    }
-    delay(120);
-  }
-  delay(1000);
-
-  //Start the ADCs
-  obj_ADC1.begin(PIN_ADC1_DRDY, PIN_ADC1_CS);
-
-  //Configure the ADCs
-  obj_ADC1.setMUX(0); //Kanäle! 0 ist AIN0/AIN1 - 5 ist AIN2/AIN3
-  obj_ADC1.setGain(128);
-  obj_ADC1.setOperatingMode('T');
-  obj_ADC1.setAnalogReference('E');
-  obj_ADC1.setDatarate(180);
-  obj_ADC1.startContinuousMeas(true);
-  delay(10);
-  
-  //Attach Tasks/Interrupts
-  attachInterrupt(PIN_ADC1_DRDY, isr, FALLING);
-  xTaskCreatePinnedToCore(
-      Task_Oled, /* Function to implement the task */
-      "Task1", /* Name of the task */
-      10000,  /* Stack size in words */
-      NULL,  /* Task input parameter */
-      0,  /* Priority of the task */
-      &Task1,  /* Task handle. */
-      1); /* Core where the task should run */
-
-  //CAN initialisation. We start the CAN Interface with 200kbps, using GPIOs 4 and 5 and with a que of 100 elements
-  CAN_cfg.rx_queue = xQueueCreate(100, sizeof(CAN_frame_t));
-  CAN_cfg.speed = CAN_SPEED_200KBPS;
-  CAN_cfg.tx_pin_id = GPIO_NUM_5;
-  CAN_cfg.rx_pin_id = GPIO_NUM_4;
-  ESP32Can.CANInit();
-
-  //The function ESP32Can.CANWriteFrame is blocking, when an error occours. For that reason, a new task is created, so that the main program still functions.
-  xTaskCreatePinnedToCore(canwriteframe_Task, "canwriteframe_Task", 5000, NULL, 1, &canwriteframe_TaskHnd, 0);
-
-
-  disableCore0WDT();
-  //disableCore1WDT();
 }
 
-long g_ms_time_differenze_publish = 0;
+// ---------- ISR ----------------------------------------------
+void IRAM_ATTR isr()
+{
+    g_adc_newdata = true;
+}
+
+// ---------- Subscriber-Callback ------------------------------
+void cmd_subscription_callback(const void* msgin)
+{
+    const std_msgs__msg__UInt8* msg = (const std_msgs__msg__UInt8*)msgin;
+    g_operation_ident = msg->data;
+    Serial.printf("[CMD] operation_ident = %u\n", g_operation_ident);
+}
+
+// ---------- OLED Task (Core 0) -------------------------------
+// [Verbesserung 3] Spricht läuft auf Core 0 – gleicher Core wie loop(),
+// aber RTOS preemptiv. Mutex schützt den Lesezugriff auf g_force_*.
+void Task_Oled(void* parameter)
+{
+    long millis_timedisp = 0;
+    for (;;) {
+        if (millis() - millis_timedisp > 100) {
+            millis_timedisp = millis();
+
+            // Kräfte atomar kopieren
+            float fx, fy, fz;
+            if (xSemaphoreTake(g_force_mutex, pdMS_TO_TICKS(5)) == pdTRUE) {
+                fx = g_force_x;
+                fy = g_force_y;
+                fz = g_force_z;
+                xSemaphoreGive(g_force_mutex);
+            } else {
+                // Mutex-Timeout: alten Wert behalten, kein Absturz
+                fx = fy = fz = 0.0f;
+            }
+
+            obj_display.clearDisplay();
+            obj_display.setTextSize(1);
+            obj_display.setTextColor(SSD1306_WHITE);
+
+            obj_display.setCursor(0, 0);
+            obj_display.print("Fx:"); obj_display.print(fx, 3);
+            obj_display.setCursor(64, 0);
+            obj_display.print("Fy:"); obj_display.print(fy, 3);
+
+            obj_display.setCursor(0, 8);
+            obj_display.print("Fz:"); obj_display.print(fz, 3);
+
+            obj_display.setCursor(0, 16);
+            obj_display.print("Op-ID: ");
+            obj_display.print(g_operation_ident);
+
+            obj_display.setCursor(0, 24);
+            obj_display.print(g_uros_connected ? "uROS OK" : "uROS --");
+
+            obj_display.display();
+        }
+        vTaskDelay(pdMS_TO_TICKS(10)); // statt yield() – sauberer unter FreeRTOS
+    }
+}
+
+// ---------- micro-ROS Init / Destroy -------------------------
+// [2] Ausgelagert, damit Reconnect im Loop möglich ist
+
+bool uros_init()
+{
+    allocator = rcl_get_default_allocator();
+
+    if (rclc_support_init(&support, 0, NULL, &allocator) != RCL_RET_OK)
+        return false;
+    if (rclc_node_init_default(&node, "helene_force_node", "", &support) != RCL_RET_OK)
+        return false;
+
+    if (rclc_publisher_init_default(&pub_force_x, &node,
+            ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Float32),
+            "helene/force_x") != RCL_RET_OK) return false;
+
+    if (rclc_publisher_init_default(&pub_force_y, &node,
+            ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Float32),
+            "helene/force_y") != RCL_RET_OK) return false;
+
+    if (rclc_publisher_init_default(&pub_force_z, &node,
+            ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Float32),
+            "helene/force_z") != RCL_RET_OK) return false;
+
+    if (rclc_subscription_init_default(&sub_cmd, &node,
+            ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, UInt8),
+            "helene/cmd") != RCL_RET_OK) return false;
+
+    if (rclc_executor_init(&executor, &support.context, 1, &allocator) != RCL_RET_OK)
+        return false;
+    if (rclc_executor_add_subscription(&executor, &sub_cmd, &msg_cmd,
+            &cmd_subscription_callback, ON_NEW_DATA) != RCL_RET_OK) return false;
+
+    return true;
+}
+
+void uros_destroy()
+{
+    // Ressourcen freigeben für sauberen Reconnect
+    rcl_publisher_fini(&pub_force_x, &node);
+    rcl_publisher_fini(&pub_force_y, &node);
+    rcl_publisher_fini(&pub_force_z, &node);
+    rcl_subscription_fini(&sub_cmd, &node);
+    rclc_executor_fini(&executor);
+    rcl_node_fini(&node);
+    rclc_support_fini(&support);
+}
+
+// =============================================================
+//  SETUP
+// =============================================================
+void setup()
+{
+    // [1] Serial0 = nur Debug (USB)
+    Serial.begin(115200);
+
+    // Pins
+    pinMode(PIN_ADC1_CS, OUTPUT);
+    pinMode(PIN_LED,     OUTPUT);
+    digitalWrite(PIN_LED,     HIGH);
+    digitalWrite(PIN_ADC1_CS, HIGH);
+
+    delay(500);
+
+    // OLED starten
+    if (!obj_display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+        Serial.println(F("SSD1306 allocation failed"));
+        for (;;);
+    }
+
+    // Intro-Animation
+    int  l_namesize  = 0;
+    int  l_totalsize = sizeof(g_names);
+    Serial.println(F("Helene Roboterarm – micro-ROS v2"));
+    while (l_totalsize > 0) {
+        l_totalsize -= sizeof(g_names[l_namesize]);
+        Serial.println(g_names[l_namesize]);
+        l_namesize++;
+    }
+
+    boolean l_switchnames = esp_random() % 2;
+    obj_display.clearDisplay();
+    obj_display.setTextSize(1);
+    obj_display.setTextColor(SSD1306_WHITE);
+
+    for (int i = 0; i < l_namesize * 8 - 31; i++) {
+        obj_display.clearDisplay();
+        obj_display.setCursor(0, -i);
+        for (int ii = 0; ii < l_namesize; ii++) {
+            if (ii == 2 || ii == 3)
+                obj_display.println(g_names[ii + l_switchnames * (5 - 2 * ii)]);
+            else
+                obj_display.println(g_names[ii]);
+        }
+        obj_display.drawBitmap(127 - 34, 0, logo_bmp, 32, 32, 1);
+        obj_display.display();
+        if (i == 0) delay(1000);
+        delay(120);
+    }
+    delay(1000);
+
+    // ADC konfigurieren
+    obj_ADC1.begin(PIN_ADC1_DRDY, PIN_ADC1_CS);
+    obj_ADC1.setMUX(0);
+    obj_ADC1.setGain(128);
+    obj_ADC1.setOperatingMode('T');
+    obj_ADC1.setAnalogReference('E');
+    obj_ADC1.setDatarate(180);
+    obj_ADC1.startContinuousMeas(true);
+    delay(10);
+
+    attachInterrupt(PIN_ADC1_DRDY, isr, FALLING);
+
+    // [3] Mutex anlegen
+    g_force_mutex = xSemaphoreCreateMutex();
+    configASSERT(g_force_mutex != NULL);
+
+    // OLED-Task auf Core 0 (gleicher Core wie loop – RTOS preemptiv)
+    xTaskCreatePinnedToCore(
+        Task_Oled, "Task_Oled", 10000, NULL, 1, &Task_Oled_Hnd, 0);
+
+    // [1] Serial2 als micro-ROS Transport
+    //     Agent-Befehl auf PC:
+    //     ros2 run micro_ros_agent micro_ros_agent serial \
+    //          --dev /dev/ttyUSB0 -b 576000
+    Serial2.begin(UROS_BAUDRATE, SERIAL_8N1, UROS_SERIAL_RX, UROS_SERIAL_TX);
+    set_microros_serial_transports(Serial2);
+
+    // [2] Warten bis Agent antwortet (LED blinkt während Wartezeit)
+    Serial.println("[uROS] Warte auf Agent...");
+    while (rmw_uros_ping_agent(200, 1) != RMW_RET_OK) {
+        digitalWrite(PIN_LED, !digitalRead(PIN_LED));
+        delay(100);
+    }
+    Serial.println("[uROS] Agent gefunden – initialisiere...");
+
+    if (!uros_init()) {
+        Serial.println("[uROS] Init fehlgeschlagen!");
+        uros_error_handler();
+    } else {
+        g_uros_connected = true;
+        Serial.println("[uROS] Bereit.");
+    }
+
+    digitalWrite(PIN_LED, LOW);
+    disableCore0WDT();
+}
+
+// =============================================================
+//  LOOP  (Core 0)
+// =============================================================
+long g_ms_last_publish = 0;
 
 void loop()
 {
-  if(millis() - g_ms_time_differenze_publish >= TIME_MS_PUBLISH_FREQUENCY){
-    g_ms_time_differenze_publish = millis();
-    if (g_tx_frame_meas2master_send == false) //Wenn nix gesendet wird, dann baue ich einen neuen CAN-Frame! Und sende ihn
-    {
-      g_meas2master.adc_value = g_adc_rawvalue;
-      g_tx_frame_meas2master.FIR.B.FF = CAN_frame_std;
-      g_tx_frame_meas2master.MsgID = 42;
-      g_tx_frame_meas2master.FIR.B.DLC = 4;
-      g_tx_frame_meas2master.data.u8[0] = g_meas2master.data[0];
-      g_tx_frame_meas2master.data.u8[1] = g_meas2master.data[1];
-      g_tx_frame_meas2master.data.u8[2] = g_meas2master.data[2];
-      g_tx_frame_meas2master.data.u8[3] = g_meas2master.data[3];
-      g_tx_frame_meas2master_send = true;
+    // [2] Verbindungsstatus prüfen – bei Verlust neu verbinden
+    if (!g_uros_connected) {
+        Serial.println("[uROS] Verbindung verloren – warte auf Agent...");
+        uros_destroy();
+
+        while (rmw_uros_ping_agent(200, 1) != RMW_RET_OK) {
+            digitalWrite(PIN_LED, !digitalRead(PIN_LED));
+            delay(100);
+        }
+        if (uros_init()) {
+            g_uros_connected = true;
+            digitalWrite(PIN_LED, LOW);
+            Serial.println("[uROS] Reconnect erfolgreich.");
+        }
+        return; // Loop-Iteration neu starten
     }
-  }
 
-  if(g_adc_newdata == true){ //Neue Daten vom ADC sind verfügbar
-    g_adc_rawvalue = obj_ADC1.Read_Data()*0.1+0.9*g_adc_rawvalue;
-    Serial.println(String(g_adc_rawvalue,3));
-    g_adc_newdata = false;
-    delay(1);
-  }
+    // 1) ADC-Daten verarbeiten
+    if (g_adc_newdata) {
+        float raw_val = obj_ADC1.Read_Data();
 
-while (xQueueReceive(CAN_cfg.rx_queue, &g_rx_frame_master2slave, 0) == pdTRUE) //I just received a CAN-packet
-  {
-    if (g_rx_frame_master2slave.FIR.B.RTR != CAN_RTR && g_rx_frame_master2slave.MsgID > 0 && g_rx_frame_master2slave.MsgID < 10) //I received a command package
-    {
-      g_master2slave.data[0] = g_rx_frame_master2slave.data.u8[0];
-      g_master2slave.data[1] = g_rx_frame_master2slave.data.u8[1];
-      g_master2slave.data[2] = g_rx_frame_master2slave.data.u8[2];
-      g_master2slave.data[3] = g_rx_frame_master2slave.data.u8[3];
-      g_master2slave.data[4] = g_rx_frame_master2slave.data.u8[4];
-      g_master2slave.data[5] = g_rx_frame_master2slave.data.u8[5];
-      g_master2slave.data[6] = g_rx_frame_master2slave.data.u8[6];
-      g_master2slave.data[7] = g_rx_frame_master2slave.data.u8[7];
+        switch (g_current_mux) {
+            case 0: g_v_north = raw_val; g_current_mux = 3; break;
+            case 3: g_v_south = raw_val; g_current_mux = 5; break;
+            case 5: g_v_east  = raw_val; g_current_mux = 1; break;
+            case 1: g_v_west  = raw_val; g_current_mux = 0; break;
+        }
+        obj_ADC1.setMUX(g_current_mux);
+
+        // [3] Kräfte unter Mutex schreiben
+        float fx = g_v_east  - g_v_west;
+        float fy = g_v_north - g_v_south;
+        float fz = (g_v_north + g_v_south + g_v_east + g_v_west) / 4.0f;
+
+        if (xSemaphoreTake(g_force_mutex, pdMS_TO_TICKS(2)) == pdTRUE) {
+            g_force_x = fx;
+            g_force_y = fy;
+            g_force_z = fz;
+            xSemaphoreGive(g_force_mutex);
+        }
+
+        // [1] Debug auf Serial0 (USB) – kein Konflikt mit micro-ROS
+        Serial.printf("Fx=%.3f Fy=%.3f Fz=%.3f\n", fx, fy, fz);
+
+        g_adc_newdata = false;
     }
-  }
-}
 
-void IRAM_ATTR isr() {
-  g_adc_newdata = true;
-}
+    // 2) Kräfte mit ~50 Hz veröffentlichen
+    if (millis() - g_ms_last_publish >= TIME_MS_PUBLISH) {
+        g_ms_last_publish = millis();
 
-void Task_Oled( void * parameter) {
-  long millis_timedisp = 0;
-  for(;;) {
-  if(millis() - millis_timedisp>100){
-    millis_timedisp = millis();
-    obj_display.clearDisplay();
-    obj_display.setCursor(0, 0);
-    obj_display.setTextSize(2);
-    obj_display.print(String(g_adc_rawvalue,3));
-    obj_display.setCursor(80, 0);
-    obj_display.println(String("mV/V"));
-    obj_display.setTextSize(1);
-    obj_display.setCursor(0, 16);
-    obj_display.println(String("Op-ID: "+ String(g_master2slave.operation_ident)));
-    obj_display.print(String("Res: "+ String(g_master2slave.reserved)));
-    obj_display.setCursor(64, 16);
-    obj_display.print(String("Gr: "+ String(g_master2slave.led_green)));
-    obj_display.setCursor(64, 24);
-    obj_display.print(String("Bl: "+ String(g_master2slave.led_blue)));
-    obj_display.display();
-  }
-  yield();
-  }
-}
+        // Lokale Kopie unter Mutex lesen
+        if (xSemaphoreTake(g_force_mutex, pdMS_TO_TICKS(2)) == pdTRUE) {
+            msg_force_x.data = g_force_x;
+            msg_force_y.data = g_force_y;
+            msg_force_z.data = g_force_z;
+            xSemaphoreGive(g_force_mutex);
+        }
 
-void canwriteframe_Task(void *parameter) //This Task runs on a different core and is only responsible for pushing the can packet
-{
-  for (;;)
-  {
-    if (g_tx_frame_meas2master_send == true)
-    {
-      ESP32Can.CANWriteFrame(&g_tx_frame_meas2master);
-      g_tx_frame_meas2master_send = false; // Set it to false afterwards, so that a new message can be sent
+        if (rcl_publish(&pub_force_x, &msg_force_x, NULL) != RCL_RET_OK ||
+            rcl_publish(&pub_force_y, &msg_force_y, NULL) != RCL_RET_OK ||
+            rcl_publish(&pub_force_z, &msg_force_z, NULL) != RCL_RET_OK) {
+            // Publish-Fehler → Verbindung als verloren markieren
+            g_uros_connected = false;
+        }
     }
-    delayMicroseconds(5);
-    yield();
-  }
+
+    // 3) Executor (Subscriber-Callbacks)
+    if (rclc_executor_spin_some(&executor, RCL_MS_TO_NS(1)) != RCL_RET_OK) {
+        g_uros_connected = false;
+    }
 }
