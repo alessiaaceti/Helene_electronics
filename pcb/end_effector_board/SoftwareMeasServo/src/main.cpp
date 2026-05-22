@@ -1,18 +1,18 @@
 // ============================================================
 //  Helene Roboterarm – micro-ROS Edition  (v2)
-//  Ursprünglicher Code: FG MuST, TU Darmstadt
+//  Original code: FG MuST, TU Darmstadt
 //
-//  Änderungen gegenüber CAN-Version:
-//    - CAN (ESP32CAN) + SCPI komplett entfernt
-//    - micro-ROS: 3 Publisher (force_x/y/z) + 1 Subscriber (cmd)
-//    - OLED zeigt Kräfte statt CAN-Payload
+//  Changes compared to CAN version:
+//    - CAN (ESP32CAN) + SCPI completely removed
+//    - micro-ROS: 3 publishers (force_x/y/z) + 1 subscriber (cmd)
+//    - OLED shows forces instead of CAN payload
 //
-//  Verbesserungen v2:
-//    [1] Serial-Trennung: micro-ROS → Serial2 (TX=17, RX=16)
+//  Improvements v2:
+//    [1] Serial separation: micro-ROS → Serial2 (TX=17, RX=16)
 //                         Debug      → Serial  (USB, UART0)
-//    [2] rmw_uros_ping_agent statt delay(2000) + Runtime-Reconnect
-//    [3] Mutex für g_force_x/y/z zwischen Loop (Core 0)
-//        und OLED-Task (Core 0, preemptive RTOS)
+//    [2] rmw_uros_ping_agent instead of delay(2000) + runtime reconnect
+//    [3] Mutex for g_force_x/y/z between loop (Core 0)
+//        and OLED task (Core 0, preemptive RTOS)
 // ============================================================
 
 // ---------- Includes -----------------------------------------
@@ -28,7 +28,7 @@
 #include <rcl/error_handling.h>
 #include <rclc/rclc.h>
 #include <rclc/executor.h>
-#include <rmw_microros/rmw_microros.h>   // für rmw_uros_ping_agent
+#include <rmw_microros/rmw_microros.h>   // for rmw_uros_ping_agent
 #include <std_msgs/msg/float32.h>
 #include <std_msgs/msg/u_int8.h>
 
@@ -41,11 +41,11 @@
 #define PIN_ADC1_CS     18
 #define PIN_LED          2
 
-// [1] Serial2-Pins für micro-ROS Transport (frei wählbar)
-//     Nicht GPIO 9/10 verwenden – die sind am Flash!
+// [1] Serial2 pins for micro-ROS transport (freely selectable)
+//     Do not use GPIO 9/10 – they are connected to flash!
 #define UROS_SERIAL_TX  17
 #define UROS_SERIAL_RX  16
-#define UROS_BAUDRATE   576000   // höhere Baudrate empfohlen für micro-ROS
+#define UROS_BAUDRATE   576000   // higher baudrate recommended for micro-ROS
 
 #define SCREEN_WIDTH   128
 #define SCREEN_HEIGHT   32
@@ -54,11 +54,11 @@
 
 #define TIME_MS_PUBLISH  19   // ~50 Hz
 
-// Hilfsmakros micro-ROS
+// micro-ROS helper macros
 #define RCCHECK(fn)     { rcl_ret_t _rc = fn; if(_rc != RCL_RET_OK){ uros_error_handler(); }}
 #define RCSOFTCHECK(fn) { rcl_ret_t _rc = fn; (void)_rc; }
 
-// ---------- Bild (Helene) ------------------------------------
+// ---------- Image (Helene) -----------------------------------
 static const unsigned char PROGMEM logo_bmp[] = {
     0x00,0x00,0x00,0x00,0x00,0x00,0x03,0xc0,0x00,0x00,0x0f,0xf0,0x00,0x00,0x3f,0xf0,
     0x00,0x0e,0x67,0xf0,0x03,0xfc,0x17,0xf8,0x0f,0xb8,0x3f,0xf8,0x0c,0x1e,0xff,0xf8,
@@ -98,33 +98,33 @@ std_msgs__msg__Float32 msg_force_y;
 std_msgs__msg__Float32 msg_force_z;
 std_msgs__msg__UInt8   msg_cmd;
 
-// ---------- Globale Variablen --------------------------------
+// ---------- Global variables --------------------------------
 volatile bool g_adc_newdata = false;
 
-// Rohwerte (nur vom Loop beschrieben, kein Mutex nötig)
+// Raw values (written only by loop, no mutex needed)
 float g_v_north = 0.0f, g_v_south = 0.0f;
 float g_v_east  = 0.0f, g_v_west  = 0.0f;
 int   g_current_mux = 0;
 
-// [3] Kräfte: vom Loop geschrieben, vom OLED-Task gelesen → Mutex
+// [3] Forces: written by loop, read by OLED task → mutex
 float g_force_x = 0.0f;
 float g_force_y = 0.0f;
 float g_force_z = 0.0f;
 SemaphoreHandle_t g_force_mutex;
 
-// Vom Subscriber geschrieben (executor läuft im Loop, Core 0 → kein extra Mutex nötig)
+// Written by subscriber (executor runs in loop, Core 0 → no extra mutex needed)
 uint8_t g_operation_ident = 0;
 
-// [2] Verbindungszustand
+// [2] Connection state
 bool g_uros_connected = false;
 
 // ---------- Prototypen ---------------------------------------
 bool uros_init();
 void uros_destroy();
 
-// ---------- Fehlerbehandlung ---------------------------------
-// Wird nur bei hartem Initialisierungsfehler gerufen.
-// Im Normalbetrieb wird Verbindungsverlust per ping erkannt.
+// ---------- Error handling ----------------------------------
+// Called only on a hard initialization failure.
+// In normal operation, connection loss is detected by ping.
 void uros_error_handler()
 {
     Serial.println("[uROS] Fehler – reinitializing...");
@@ -151,8 +151,8 @@ void cmd_subscription_callback(const void* msgin)
 }
 
 // ---------- OLED Task (Core 0) -------------------------------
-// [Verbesserung 3] Spricht läuft auf Core 0 – gleicher Core wie loop(),
-// aber RTOS preemptiv. Mutex schützt den Lesezugriff auf g_force_*.
+// [Improvement 3] Runs on Core 0 – same core as loop(),
+// but RTOS is preemptive. Mutex protects read access to g_force_*.
 void Task_Oled(void* parameter)
 {
     long millis_timedisp = 0;
@@ -160,7 +160,7 @@ void Task_Oled(void* parameter)
         if (millis() - millis_timedisp > 100) {
             millis_timedisp = millis();
 
-            // Kräfte atomar kopieren
+            // Atomically copy forces
             float fx, fy, fz;
             if (xSemaphoreTake(g_force_mutex, pdMS_TO_TICKS(5)) == pdTRUE) {
                 fx = g_force_x;
@@ -168,7 +168,7 @@ void Task_Oled(void* parameter)
                 fz = g_force_z;
                 xSemaphoreGive(g_force_mutex);
             } else {
-                // Mutex-Timeout: alten Wert behalten, kein Absturz
+                // Mutex timeout: keep old value, no crash
                 fx = fy = fz = 0.0f;
             }
 
@@ -193,12 +193,12 @@ void Task_Oled(void* parameter)
 
             obj_display.display();
         }
-        vTaskDelay(pdMS_TO_TICKS(10)); // statt yield() – sauberer unter FreeRTOS
+        vTaskDelay(pdMS_TO_TICKS(10)); // instead of yield() – cleaner under FreeRTOS
     }
 }
 
 // ---------- micro-ROS Init / Destroy -------------------------
-// [2] Ausgelagert, damit Reconnect im Loop möglich ist
+// [2] Extracted so reconnect in loop is possible
 
 bool uros_init()
 {
@@ -235,14 +235,14 @@ bool uros_init()
 
 void uros_destroy()
 {
-    // Ressourcen freigeben für sauberen Reconnect
-    rcl_publisher_fini(&pub_force_x, &node);
-    rcl_publisher_fini(&pub_force_y, &node);
-    rcl_publisher_fini(&pub_force_z, &node);
-    rcl_subscription_fini(&sub_cmd, &node);
-    rclc_executor_fini(&executor);
-    rcl_node_fini(&node);
-    rclc_support_fini(&support);
+    // Release resources for clean reconnect
+    RCSOFTCHECK(rcl_publisher_fini(&pub_force_x, &node));
+    RCSOFTCHECK(rcl_publisher_fini(&pub_force_y, &node));
+    RCSOFTCHECK(rcl_publisher_fini(&pub_force_z, &node));
+    RCSOFTCHECK(rcl_subscription_fini(&sub_cmd, &node));
+    RCSOFTCHECK(rclc_executor_fini(&executor));
+    RCSOFTCHECK(rcl_node_fini(&node));
+    RCSOFTCHECK(rclc_support_fini(&support));
 }
 
 // =============================================================
@@ -250,7 +250,7 @@ void uros_destroy()
 // =============================================================
 void setup()
 {
-    // [1] Serial0 = nur Debug (USB)
+    // [1] Serial0 = debug only (USB)
     Serial.begin(115200);
 
     // Pins
@@ -261,13 +261,13 @@ void setup()
 
     delay(500);
 
-    // OLED starten
+    // Start OLED
     if (!obj_display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
         Serial.println(F("SSD1306 allocation failed"));
         for (;;);
     }
 
-    // Intro-Animation
+    // Intro animation
     int  l_namesize  = 0;
     int  l_totalsize = sizeof(g_names);
     Serial.println(F("Helene Roboterarm – micro-ROS v2"));
@@ -298,7 +298,7 @@ void setup()
     }
     delay(1000);
 
-    // ADC konfigurieren
+    // Configure ADC
     obj_ADC1.begin(PIN_ADC1_DRDY, PIN_ADC1_CS);
     obj_ADC1.setMUX(0);
     obj_ADC1.setGain(128);
@@ -310,22 +310,22 @@ void setup()
 
     attachInterrupt(PIN_ADC1_DRDY, isr, FALLING);
 
-    // [3] Mutex anlegen
+    // [3] Create mutex
     g_force_mutex = xSemaphoreCreateMutex();
     configASSERT(g_force_mutex != NULL);
 
-    // OLED-Task auf Core 0 (gleicher Core wie loop – RTOS preemptiv)
+    // OLED task on Core 0 (same core as loop – preemptive RTOS)
     xTaskCreatePinnedToCore(
         Task_Oled, "Task_Oled", 10000, NULL, 1, &Task_Oled_Hnd, 0);
 
-    // [1] Serial2 als micro-ROS Transport
-    //     Agent-Befehl auf PC:
+    // [1] Serial2 as micro-ROS transport
+    //     Agent command on PC:
     //     ros2 run micro_ros_agent micro_ros_agent serial \
     //          --dev /dev/ttyUSB0 -b 576000
     Serial2.begin(UROS_BAUDRATE, SERIAL_8N1, UROS_SERIAL_RX, UROS_SERIAL_TX);
-    set_microros_serial_transports(Serial2);
+    set_microros_transports();
 
-    // [2] Warten bis Agent antwortet (LED blinkt während Wartezeit)
+    // [2] Wait for agent response (LED blinks while waiting)
     Serial.println("[uROS] Warte auf Agent...");
     while (rmw_uros_ping_agent(200, 1) != RMW_RET_OK) {
         digitalWrite(PIN_LED, !digitalRead(PIN_LED));
@@ -334,11 +334,11 @@ void setup()
     Serial.println("[uROS] Agent gefunden – initialisiere...");
 
     if (!uros_init()) {
-        Serial.println("[uROS] Init fehlgeschlagen!");
+        Serial.println("[uROS] Init failed!");
         uros_error_handler();
     } else {
         g_uros_connected = true;
-        Serial.println("[uROS] Bereit.");
+        Serial.println("[uROS] Ready.");
     }
 
     digitalWrite(PIN_LED, LOW);
@@ -354,7 +354,7 @@ void loop()
 {
     // [2] Verbindungsstatus prüfen – bei Verlust neu verbinden
     if (!g_uros_connected) {
-        Serial.println("[uROS] Verbindung verloren – warte auf Agent...");
+        Serial.println("[uROS] Connection lost – waiting for agent...");
         uros_destroy();
 
         while (rmw_uros_ping_agent(200, 1) != RMW_RET_OK) {
@@ -364,12 +364,12 @@ void loop()
         if (uros_init()) {
             g_uros_connected = true;
             digitalWrite(PIN_LED, LOW);
-            Serial.println("[uROS] Reconnect erfolgreich.");
+            Serial.println("[uROS] Reconnect successful.");
         }
-        return; // Loop-Iteration neu starten
+        return; // Restart loop iteration
     }
 
-    // 1) ADC-Daten verarbeiten
+    // 1) Process ADC data
     if (g_adc_newdata) {
         float raw_val = obj_ADC1.Read_Data();
 
@@ -381,7 +381,7 @@ void loop()
         }
         obj_ADC1.setMUX(g_current_mux);
 
-        // [3] Kräfte unter Mutex schreiben
+        // [3] Write forces under mutex
         float fx = g_v_east  - g_v_west;
         float fy = g_v_north - g_v_south;
         float fz = (g_v_north + g_v_south + g_v_east + g_v_west) / 4.0f;
@@ -393,17 +393,17 @@ void loop()
             xSemaphoreGive(g_force_mutex);
         }
 
-        // [1] Debug auf Serial0 (USB) – kein Konflikt mit micro-ROS
+        // [1] Debug on Serial0 (USB) – no conflict with micro-ROS
         Serial.printf("Fx=%.3f Fy=%.3f Fz=%.3f\n", fx, fy, fz);
 
         g_adc_newdata = false;
     }
 
-    // 2) Kräfte mit ~50 Hz veröffentlichen
+    // 2) Publish forces at ~50 Hz
     if (millis() - g_ms_last_publish >= TIME_MS_PUBLISH) {
         g_ms_last_publish = millis();
 
-        // Lokale Kopie unter Mutex lesen
+        // Read local copy under mutex
         if (xSemaphoreTake(g_force_mutex, pdMS_TO_TICKS(2)) == pdTRUE) {
             msg_force_x.data = g_force_x;
             msg_force_y.data = g_force_y;
@@ -414,12 +414,12 @@ void loop()
         if (rcl_publish(&pub_force_x, &msg_force_x, NULL) != RCL_RET_OK ||
             rcl_publish(&pub_force_y, &msg_force_y, NULL) != RCL_RET_OK ||
             rcl_publish(&pub_force_z, &msg_force_z, NULL) != RCL_RET_OK) {
-            // Publish-Fehler → Verbindung als verloren markieren
+            // Publish error → mark connection as lost
             g_uros_connected = false;
         }
     }
 
-    // 3) Executor (Subscriber-Callbacks)
+    // 3) Executor (subscriber callbacks)
     if (rclc_executor_spin_some(&executor, RCL_MS_TO_NS(1)) != RCL_RET_OK) {
         g_uros_connected = false;
     }

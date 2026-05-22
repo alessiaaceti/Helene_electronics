@@ -223,15 +223,6 @@
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rcutils/types/string_map.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rcutils/types/uint8_array.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/message_type_support_struct.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/type_description/type_description__struct.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/type_description/individual_type_description__struct.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/string.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/primitives_sequence.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/type_description/field__struct.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/type_description/field_type__struct.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/type_description/type_source__struct.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/type_hash.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rcutils/sha256.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/visibility_control.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_typesupport_interface/macros.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_runtime_c/service_type_support_struct.h \
@@ -245,19 +236,16 @@
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/incompatible_qos.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/qos_policy_kind.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/visibility_control.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/incompatible_type.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/liveliness_changed.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/liveliness_lost.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/matched.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/message_lost.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/offered_deadline_missed.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/events_statuses/requested_deadline_missed.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/init.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/init_options.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/discovery_options.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/ret_types.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/domain_id.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/enclave.h \
+ .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/localhost.h \
+ .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/ret_types.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/security_options.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/serialized_message.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/subscription_content_filter_options.h \
@@ -266,17 +254,6 @@
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/message_sequence.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/publisher_options.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/qos_profiles.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/dynamic_message_type_support.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/api/serialization_support.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/api/serialization_support_interface.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/types.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/visibility_control.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/uchar.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/api/dynamic_data.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/api/dynamic_type.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/dynamic_message_type_support_struct.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rosidl_dynamic_typesupport/identifier.h \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/features.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw/subscription_options.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/rmw_microros/continous_serialization.h \
  .pio/libdeps/esp32dev/micro_ros_arduino/src/ucdr/microcdr.h \
