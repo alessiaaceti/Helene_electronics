@@ -1,9 +1,8 @@
-.pio/build/esp32dev/lib176/micro_ros_arduino/default_transport.cpp.o: \
- .pio/libdeps/esp32dev/micro_ros_arduino/src/default_transport.cpp \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp_arduino_version.h \
+.pio/build/esp32dev/lib5fd/ESP32CAN/CAN.c.o: lib/ESP32CAN/CAN.c \
+ lib/ESP32CAN/CAN.h lib/ESP32CAN/CAN_config.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos/FreeRTOSConfig.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/dio_qspi/include/sdkconfig.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_compiler.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/FreeRTOSConfig_arch.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/xtensa_config.h \
@@ -18,6 +17,7 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/xtensa/include/xtensa/xtensa_context.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/xtensa/include/xtensa/corebits.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/xtensa/include/xtensa/xtruntime-frames.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include/assert.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include/esp_rom_sys.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/reset_reasons.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include/esp32/rom/ets_sys.h \
@@ -61,76 +61,26 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/xtensa/include/xtensa/xtensa_context.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include/freertos/portmacro_deprecated.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/mpu_wrappers.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/queue.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/task.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/list.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos/task_snapshot.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/semphr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/queue.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/task.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/esp_sleep.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/touch_sensor_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/gpio_types.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/gpio.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/esp_intr_alloc.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_types.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/include/soc/gpio_periph.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/io_mux_reg.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/gpio_struct.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/gpio_reg.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/gpio_sig_map.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/queue.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/event_groups.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/timers.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-log.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/log/include/esp_log.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/log/include/esp_log_internal.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-matrix.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-uart.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/uart_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-gpio.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/variants/esp32/pins_arduino.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-touch.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-dac.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/gpio.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/esp_intr_alloc.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_types.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/gpio_types.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include/esp32/rom/gpio.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-adc.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-spi.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-ledc.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-rmt.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-sigmadelta.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-timer.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-bt.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-psram.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-rgb-led.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-cpu.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp8266-compat.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/stdlib_noniso.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/binary.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WCharacter.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WString.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/pgmspace.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Stream.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Print.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Printable.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/IPAddress.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WString.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Printable.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Client.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Server.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Udp.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Stream.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/IPAddress.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/HWCDC.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/USBCDC.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Esp.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/spi_flash/include/esp_partition.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/spi_flash/include/esp_flash.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/spi_flash_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/esp_flash_err.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/spi_flash/include/esp_spi_flash.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/spi_flash/include/esp_spi_flash_counters.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/soc/esp32/spiram.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/io_pin_remap.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/semphr.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/queue.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/esp_intr.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/dport_reg.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/dport_access.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/soc/esp32/dport_access.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_ipc/include/esp_ipc_isr.h \
+ lib/ESP32CAN/can_regdef.h

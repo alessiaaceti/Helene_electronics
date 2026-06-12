@@ -1,24 +1,7 @@
-.pio/build/esp32dev/lib052/WiFi/WiFiScan.cpp.o: \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiScan.cpp \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFi.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Print.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WString.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/pgmspace.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Printable.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/IPAddress.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WString.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Printable.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/IPv6Address.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiType.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_private/esp_wifi_types_private.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_err.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_compiler.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/esp_interface.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_base.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiSTA.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiGeneric.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event.h \
+.pio/build/esp32dev/libdc7/micro_ros_platformio/platform_code/arduino/clock_gettime.cpp.o: \
+ .pio/libdeps/esp32dev/micro_ros_platformio/platform_code/arduino/clock_gettime.cpp \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp_arduino_version.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos/FreeRTOSConfig.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_compiler.h \
@@ -51,6 +34,8 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/soc/cpu.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/esp_cpu.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/cpu_hal.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_err.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include/esp_compiler.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/soc_caps.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/cpu_types.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include/hal/cpu_ll.h \
@@ -79,56 +64,9 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/task.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/list.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos/task_snapshot.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/queue.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/task.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/semphr.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/queue.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_base.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_legacy.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include/esp_netif.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include/esp_netif_ip_addr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include/esp_netif_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include/esp_netif_defaults.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_eth/include/esp_eth_netif_glue.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_eth/include/esp_eth.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_eth/include/esp_eth_com.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/eth_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_eth/include/esp_eth_mac.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_eth/include/esp_eth_phy.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/tcpip_adapter/include/tcpip_adapter.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/tcpip_adapter/include/tcpip_adapter_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip_addr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/opt.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/lwipopts.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include/sys/ioctl.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/include/esp_task.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos/FreeRTOSConfig.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/netif/dhcp_state.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/sntp/sntp_get_set_time.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/debug.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/arch.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/arch/cc.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include/errno.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/arch/sys_arch.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/arch/vfs_lwip.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/def.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip4_addr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip6_addr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/def.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip6_zone.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/include/apps/dhcpserver/dhcpserver.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/err.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include/esp_netif_sta_list.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_smartconfig.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/wifi_provisioning/include/wifi_provisioning/manager.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/protocomm/include/common/protocomm.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/protocomm/include/security/protocomm_security.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/wifi_provisioning/include/wifi_provisioning/wifi_config.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiAP.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiScan.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiClient.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp_arduino_version.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/task.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/esp_sleep.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include/hal/touch_sensor_types.h \
@@ -138,6 +76,7 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/gpio_struct.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/gpio_reg.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include/soc/gpio_sig_map.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/queue.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/event_groups.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/timers.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-log.h \
@@ -169,13 +108,19 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/stdlib_noniso.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/binary.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WCharacter.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WString.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/pgmspace.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Stream.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Print.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Printable.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/IPAddress.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/WString.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Printable.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Client.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Server.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Udp.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Stream.h \
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/IPAddress.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/HWCDC.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/USBCDC.h \
@@ -188,17 +133,4 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/spi_flash/include/esp_spi_flash_counters.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/soc/esp32/spiram.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/io_pin_remap.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Client.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiServer.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Server.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiUdp.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Udp.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/cbuf.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_private/esp_wifi_private.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_crypto_types.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_private/wifi_os_adapter.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include/esp_wifi_default.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal.h
+ /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h

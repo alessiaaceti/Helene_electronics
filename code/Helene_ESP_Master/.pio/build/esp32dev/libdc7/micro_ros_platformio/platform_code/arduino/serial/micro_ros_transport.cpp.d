@@ -1,6 +1,5 @@
-.pio/build/esp32dev/lib052/WiFi/WiFiServer.cpp.o: \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiServer.cpp \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiServer.h \
+.pio/build/esp32dev/libdc7/micro_ros_platformio/platform_code/arduino/serial/micro_ros_transport.cpp.o: \
+ .pio/libdeps/esp32dev/micro_ros_platformio/platform_code/arduino/serial/micro_ros_transport.cpp \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp_arduino_version.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/freertos/FreeRTOS.h \
@@ -135,38 +134,74 @@
  /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/soc/esp32/spiram.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/io_pin_remap.h \
  /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Arduino.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Server.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src/WiFiClient.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/cores/esp32/Client.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/sockets.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/opt.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/lwipopts.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include/sys/ioctl.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/include/esp_task.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos/FreeRTOSConfig.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/netif/dhcp_state.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/sntp/sntp_get_set_time.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/debug.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/arch.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/arch/cc.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/arch/sys_arch.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/arch/vfs_lwip.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include/sys/poll.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip_addr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/def.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip4_addr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip6_addr.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/def.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/ip6_zone.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/netif.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/err.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/pbuf.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/stats.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/mem.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/memp.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/priv/memp_std.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/priv/memp_priv.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/priv/mem_priv.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/inet.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/errno.h \
- /home/alessia/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include/lwip/netdb.h
+ .pio/libdeps/esp32dev/micro_ros_platformio/platform_code/micro_ros_platformio.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/uxr/client/transport.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/uxr/client/config.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/uxr/client/profile/transport/custom/custom_transport.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/uxr/client/core/communication/communication.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/uxr/client/profile/transport/stream_framing/stream_framing_protocol.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/uxr/client/visibility.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microros/rmw_microros.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microxrcedds_c/config.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/rmw.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/allocator.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/macros.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/configuration_flags.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types/rcutils_ret.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/visibility_control.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/visibility_control_macros.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types/array_list.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types/char_array.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types/hash_map.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types/string_array.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/error_handling.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/snprintf.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/testing/fault_injection.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/qsort.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types/string_map.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/types/uint8_array.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rosidl_runtime_c/message_type_support_struct.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rosidl_runtime_c/visibility_control.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rosidl_typesupport_interface/macros.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rosidl_runtime_c/service_type_support_struct.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rosidl_runtime_c/sequence_bound.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/event.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/macros.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/types.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/logging.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rcutils/time.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/events_statuses/events_statuses.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/events_statuses/incompatible_qos.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/qos_policy_kind.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/visibility_control.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/events_statuses/liveliness_changed.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/events_statuses/liveliness_lost.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/events_statuses/message_lost.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/events_statuses/offered_deadline_missed.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/events_statuses/requested_deadline_missed.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/init.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/init_options.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/domain_id.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/localhost.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/ret_types.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/security_options.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/serialized_message.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/subscription_content_filter_options.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/time.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/event_callback_type.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/message_sequence.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/publisher_options.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/qos_profiles.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw/subscription_options.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microros/continous_serialization.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/ucdr/microcdr.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/ucdr/visibility.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/ucdr/config.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microros/init_options.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microros/time_sync.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/uxr/client/util/time.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microros/ping.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microros/timing.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/libmicroros/include/rmw_microros/custom_transport.h \
+ .pio/libdeps/esp32dev/micro_ros_platformio/platform_code/arduino/serial/micro_ros_transport.h

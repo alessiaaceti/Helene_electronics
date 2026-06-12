@@ -23,7 +23,7 @@
 #include <Adafruit_SSD1306.h>
 
 // micro-ROS
-#include <micro_ros_arduino.h>
+#include <micro_ros_platformio.h>
 #include <rcl/rcl.h>
 #include <rcl/error_handling.h>
 #include <rclc/rclc.h>
