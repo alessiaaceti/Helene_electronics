@@ -6,7 +6,7 @@
 #include "ws2812.h"
 #include <EEPROM.h>
 #include <PID_v1.h>
-#include <scpiparser.h>
+#include <ArduinoSCPIParser/scpiparser.h>
 
 #define PI 3.1415926535897932384626433832795
 #define PIN_CS_TMC 15
